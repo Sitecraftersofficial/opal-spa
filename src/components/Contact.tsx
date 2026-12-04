@@ -1,151 +1,93 @@
- import { Button } from "@/components/ui/button";
- import { MapPin, Phone, Clock, Mail } from "lucide-react";
- 
- const Contact = () => {
-   const contactInfo = [
-     {
-       icon: MapPin,
-       title: "Location",
-       details: ["KG 123 St, Kigali", "Rwanda"],
-     },
-     {
-       icon: Phone,
-       title: "Phone",
-       details: ["+250 788 123 456"],
-     },
-     {
-       icon: Mail,
-       title: "Email",
-       details: ["hello@serenityspa.rw"],
-     },
-     {
-       icon: Clock,
-       title: "Hours",
-       details: ["Mon - Sun: 9AM - 9PM"],
-     },
-   ];
- 
-   return (
-     <section id="contact" className="py-24 lg:py-32 bg-gradient-to-b from-card to-background">
-       <div className="container mx-auto px-6">
-         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-           {/* Left Side */}
-           <div className="space-y-8">
-             <div>
-               <p className="text-primary tracking-[0.2em] uppercase text-sm mb-4">
-                 Get in Touch
-               </p>
-               <h2 className="font-serif text-3xl md:text-5xl font-medium mb-6">
-                 Begin Your <span className="text-gradient-gold">Journey</span>
-               </h2>
-               <p className="text-muted-foreground leading-relaxed">
-                 Ready to experience true relaxation? Book your appointment today 
-                 and let us guide you on a path to complete rejuvenation.
-               </p>
-             </div>
- 
-             {/* Contact Info Grid */}
-             <div className="grid sm:grid-cols-2 gap-6">
-               {contactInfo.map((item) => (
-                 <div
-                   key={item.title}
-                   className="flex items-start gap-4"
-                 >
-                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                     <item.icon className="w-5 h-5 text-primary" />
-                   </div>
-                   <div>
-                     <h3 className="font-medium mb-1">{item.title}</h3>
-                     {item.details.map((detail, index) => (
-                       <p key={index} className="text-muted-foreground text-sm">
-                         {detail}
-                       </p>
-                     ))}
-                   </div>
-                 </div>
-               ))}
-             </div>
-           </div>
- 
-           {/* Right Side - Contact Form */}
-           <div className="glass-card rounded-lg p-8 lg:p-10">
-             <h3 className="font-serif text-2xl font-medium mb-6">
-               Book an Appointment
-             </h3>
-             <form className="space-y-6">
-               <div className="grid sm:grid-cols-2 gap-4">
-                 <div>
-                   <label className="block text-sm text-muted-foreground mb-2">
-                     First Name
-                   </label>
-                   <input
-                     type="text"
-                     className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                     placeholder="John"
-                   />
-                 </div>
-                 <div>
-                   <label className="block text-sm text-muted-foreground mb-2">
-                     Last Name
-                   </label>
-                   <input
-                     type="text"
-                     className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                     placeholder="Doe"
-                   />
-                 </div>
-               </div>
-               <div>
-                 <label className="block text-sm text-muted-foreground mb-2">
-                   Email
-                 </label>
-                 <input
-                   type="email"
-                   className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                   placeholder="john@example.com"
-                 />
-               </div>
-               <div>
-                 <label className="block text-sm text-muted-foreground mb-2">
-                   Phone
-                 </label>
-                 <input
-                   type="tel"
-                   className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                   placeholder="+250 788 000 000"
-                 />
-               </div>
-               <div>
-                 <label className="block text-sm text-muted-foreground mb-2">
-                   Service
-                 </label>
-                 <select className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors">
-                   <option value="">Select a service</option>
-                   <option value="swedish">Swedish Massage</option>
-                   <option value="hotstone">Hot Stone Therapy</option>
-                   <option value="aromatherapy">Aromatherapy</option>
-                   <option value="deep-tissue">Deep Tissue</option>
-                 </select>
-               </div>
-               <div>
-                 <label className="block text-sm text-muted-foreground mb-2">
-                   Message (Optional)
-                 </label>
-                 <textarea
-                   rows={4}
-                   className="w-full px-4 py-3 bg-background/50 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors resize-none"
-                   placeholder="Any special requests..."
-                 />
-               </div>
-               <Button variant="gold" size="lg" className="w-full">
-                 Book Appointment
-               </Button>
-             </form>
-           </div>
-         </div>
-       </div>
-     </section>
-   );
- };
- 
- export default Contact;
+import { Phone, Mail, Instagram, ArrowRight } from "lucide-react";
+
+const Contact = () => {
+  return (
+    <section id="contact" className="relative py-24 lg:py-32 overflow-hidden">
+      {/* opal band */}
+      <div className="absolute top-0 left-0 right-0 h-2 bg-opal" />
+      <div className="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-opal opacity-15 blur-[100px]" />
+
+      <div className="container mx-auto px-6 relative">
+        <div className="reveal max-w-3xl">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="h-px w-10 bg-foreground/30" />
+            <p className="text-xs tracking-[0.3em] uppercase text-foreground/60 font-semibold">
+              Ready to treat yourself?
+            </p>
+          </div>
+          <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight">
+            Book your appointment{" "}
+            <span className="text-opal italic">today.</span>
+          </h2>
+        </div>
+
+        {/* big phone cards */}
+        <div className="reveal mt-14 grid md:grid-cols-2 gap-6">
+          {[
+            { num: "0787 731 534", href: "tel:+250787731534" },
+            { num: "0782 224 254", href: "tel:+250782224254" },
+          ].map((p) => (
+            <a
+              key={p.num}
+              href={p.href}
+              className="group relative rounded-[2rem] bg-card border border-border p-8 md:p-10 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-lift)] hover:-translate-y-1 transition-all duration-500 overflow-hidden"
+            >
+              <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-opal opacity-0 group-hover:opacity-20 blur-3xl transition-opacity duration-500" />
+              <Phone className="w-6 h-6 text-foreground/40 mb-8" />
+              <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">
+                Call us on
+              </p>
+              <p className="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-tight flex items-center gap-4">
+                {p.num}
+                <ArrowRight className="w-6 h-6 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-blush" />
+              </p>
+            </a>
+          ))}
+        </div>
+
+        {/* secondary channels */}
+        <div className="reveal mt-6 grid md:grid-cols-2 gap-6">
+          <a
+            href="https://instagram.com/opal_spa"
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-center justify-between rounded-[2rem] bg-ink text-white p-8 shadow-[var(--shadow-soft)] hover:-translate-y-1 transition-all duration-500"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-full bg-opal/20 flex items-center justify-center">
+                <Instagram className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-white/50 mb-1">
+                  Follow along
+                </p>
+                <p className="font-serif text-2xl">@opal_spa</p>
+              </div>
+            </div>
+            <ArrowRight className="w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
+          </a>
+
+          <a
+            href="mailto:opalspaltd@gmail.com"
+            className="group flex items-center justify-between rounded-[2rem] bg-card border border-border p-8 shadow-[var(--shadow-soft)] hover:-translate-y-1 transition-all duration-500"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-1">
+                  Write to us
+                </p>
+                <p className="font-serif text-2xl">opalspaltd@gmail.com</p>
+              </div>
+            </div>
+            <ArrowRight className="w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300 text-blush" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;

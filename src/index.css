@@ -1,66 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Luxury Spa Design System - Dark, Sleek, Elegant */
+/* ─────────────────────────────────────────────
+   OPAL SPA — Design System
+   Warm porcelain base · opal iridescence · deep ink
+   ───────────────────────────────────────────── */
 
 @layer base {
   :root {
-    /* Deep charcoal base */
-    --background: 220 20% 6%;
-    --foreground: 40 20% 92%;
+    --background: 36 45% 96%;
+    --foreground: 200 25% 12%;
 
-    /* Cards with subtle elevation */
-    --card: 220 18% 10%;
-    --card-foreground: 40 20% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 12%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 40 20% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 12%;
 
-    /* Warm gold as primary accent */
-    --primary: 38 70% 50%;
-    --primary-foreground: 220 20% 6%;
+    --primary: 174 45% 30%;
+    --primary-foreground: 36 45% 96%;
 
-    /* Muted warm tones */
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 40 15% 85%;
+    --secondary: 35 40% 88%;
+    --secondary-foreground: 200 25% 12%;
 
-    --muted: 220 15% 18%;
-    --muted-foreground: 40 10% 60%;
+    --muted: 35 30% 91%;
+    --muted-foreground: 200 12% 40%;
 
-    /* Gold accent */
-    --accent: 38 60% 45%;
-    --accent-foreground: 220 20% 6%;
+    --accent: 348 45% 55%;
+    --accent-foreground: 36 45% 96%;
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 40 20% 92%;
+    --destructive-foreground: 36 45% 96%;
 
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 38 70% 50%;
+    --border: 35 25% 84%;
+    --input: 35 25% 84%;
+    --ring: 174 45% 30%;
 
-    --radius: 0.25rem;
+    --radius: 1rem;
 
-    /* Gold gradient */
-    --gradient-gold: linear-gradient(135deg, hsl(38, 70%, 50%) 0%, hsl(32, 80%, 45%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(220, 20%, 6%) 0%, hsl(220, 18%, 10%) 100%);
-    --gradient-overlay: linear-gradient(180deg, hsla(220, 20%, 6%, 0.7) 0%, hsla(220, 20%, 6%, 0.9) 100%);
+    /* opal iridescent gradient — the signature */
+    --opal: linear-gradient(
+      120deg,
+      hsl(174 55% 55%) 0%,
+      hsl(195 60% 60%) 22%,
+      hsl(265 55% 65%) 45%,
+      hsl(330 55% 65%) 68%,
+      hsl(28 75% 62%) 88%,
+      hsl(174 55% 55%) 100%
+    );
 
-    /* Shadows */
-    --shadow-gold: 0 4px 30px hsla(38, 70%, 50%, 0.15);
-    --shadow-elegant: 0 20px 60px hsla(0, 0%, 0%, 0.4);
+    --shadow-soft: 0 20px 60px -20px hsla(200 25% 12% / 0.15);
+    --shadow-lift: 0 30px 80px -20px hsla(200 25% 12% / 0.25);
 
-    /* Sidebar */
-    --sidebar-background: 220 18% 8%;
-    --sidebar-foreground: 40 20% 92%;
-    --sidebar-primary: 38 70% 50%;
-    --sidebar-primary-foreground: 220 20% 6%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 40 20% 92%;
-    --sidebar-border: 220 15% 20%;
-    --sidebar-ring: 38 70% 50%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 200 25% 12%;
+    --sidebar-primary: 174 45% 30%;
+    --sidebar-primary-foreground: 36 45% 96%;
+    --sidebar-accent: 35 40% 88%;
+    --sidebar-accent-foreground: 200 25% 12%;
+    --sidebar-border: 35 25% 84%;
+    --sidebar-ring: 174 45% 30%;
   }
 }
 
@@ -75,61 +77,118 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: hsl(174 45% 30%);
+    color: hsl(36 45% 96%);
   }
 }
 
 @layer components {
-  .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(38, 70%, 55%) 0%, hsl(32, 80%, 50%) 100%);
+  .text-opal {
+    background: var(--opal);
+    background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: opal-shift 10s ease-in-out infinite;
   }
 
-  .border-gradient-gold {
-    border: 1px solid transparent;
-    background: linear-gradient(var(--background), var(--background)) padding-box,
-                linear-gradient(135deg, hsl(38, 70%, 50%), hsl(32, 80%, 45%)) border-box;
+  .bg-opal {
+    background: var(--opal);
+    background-size: 300% 300%;
+    animation: opal-shift 10s ease-in-out infinite;
   }
 
-  .glass-card {
-    background: hsla(220, 18%, 10%, 0.8);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsla(38, 70%, 50%, 0.1);
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background px-8 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-ink:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-foreground/25 px-8 py-4 text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background;
+  }
+
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  .tape {
+    @apply absolute w-24 h-6 bg-secondary/80 shadow-sm;
+    clip-path: polygon(2% 0, 100% 4%, 98% 100%, 0 92%);
   }
 }
 
 @layer utilities {
   .animate-fade-up {
-    animation: fadeUp 0.8s ease-out forwards;
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
   }
-
   .animate-fade-in {
-    animation: fadeIn 1s ease-out forwards;
+    animation: fadeIn 1.2s ease-out forwards;
+    opacity: 0;
+  }
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .animate-spin-slow {
+    animation: spin 18s linear infinite;
+  }
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
+  @keyframes opal-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
   @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
