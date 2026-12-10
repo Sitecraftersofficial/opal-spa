@@ -62,6 +62,15 @@ const services = [
     close: "Feel the difference. Love the way your skin feels. 🌿",
     image: scrubImg,
   },
+  {
+    n: "07",
+    title: "Waxing",
+    tagline: "Smooth Skin & Confidence",
+    hook: "Smooth skin, effortless confidence.",
+    body: "A gentle waxing treatment for a smooth, polished finish.",
+    close: "Feel confident in your skin.",
+    image: scrubImg,
+  },
 ];
 
 const Services = () => {
