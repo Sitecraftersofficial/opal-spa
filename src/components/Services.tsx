@@ -6,6 +6,7 @@ import maniImg from "@/assets/manicureandpedicure.jpeg";
 import steamImg from "@/assets/steam.jpeg";
 import jacuzziImg from "@/assets/jacuzzi.jpeg";
 import scrubImg from "@/assets/bodyscrubandexfoliation .jpeg";
+import saunaImg from "@/assets/sauna-steam-bath.jpg";
 
 const services = [
   {
@@ -71,6 +72,15 @@ const services = [
     close: "Feel confident in your skin.",
     image: scrubImg,
   },
+  {
+    n: "08",
+    title: "Sauna & Steam Bath",
+    tagline: "Warmth & Deep Relaxation",
+    hook: "The Ultimate Sauna & Steam Bath Experience",
+    body: "Escape the stress of everyday life and immerse yourself in a relaxing sauna and steam bath experience. Enjoy soothing warmth, unwind your body, refresh your mind, and experience deep relaxation in a peaceful, luxurious environment designed for your well-being.",
+    close: "Unwind deeply. Leave renewed.",
+    image: saunaImg,
+  },
 ];
 
 const Services = () => {
@@ -100,7 +110,7 @@ const Services = () => {
             </p>
           </div>
           <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight">
-            Six ways to feel like{" "}
+            Eight ways to feel like{" "}
             <span className="text-opal italic">yourself again.</span>
           </h2>
         </div>
