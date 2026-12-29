@@ -1,4 +1,4 @@
-import { Phone, Mail, Instagram, ArrowRight } from "lucide-react";
+import { Phone, Mail, Instagram, Music2, ArrowRight } from "lucide-react";
 
 const Contact = () => {
   return (
@@ -46,9 +46,9 @@ const Contact = () => {
         </div>
 
         {/* secondary channels */}
-        <div className="reveal mt-6 grid md:grid-cols-2 gap-6">
+        <div className="reveal mt-6 grid lg:grid-cols-3 gap-6">
           <a
-            href="https://instagram.com/opal_spa"
+            href="https://www.instagram.com/opal_spaltd?evlk=cWZsd3FwZGR4d3Zj"
             target="_blank"
             rel="noreferrer"
             className="group flex items-center justify-between rounded-[2rem] bg-ink text-white p-8 shadow-[var(--shadow-soft)] hover:-translate-y-1 transition-all duration-500"
@@ -61,7 +61,27 @@ const Contact = () => {
                 <p className="text-xs uppercase tracking-[0.25em] text-white/50 mb-1">
                   Follow along
                 </p>
-                <p className="font-serif text-2xl">@opal_spa</p>
+                <p className="font-serif text-2xl">@opal_spaltd</p>
+              </div>
+            </div>
+            <ArrowRight className="w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
+          </a>
+
+          <a
+            href="https://vm.tiktok.com/ZS9mMkYQxBhBm-c9pLo/"
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-center justify-between rounded-[2rem] bg-ink text-white p-8 shadow-[var(--shadow-soft)] hover:-translate-y-1 transition-all duration-500"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-full bg-opal/20 flex items-center justify-center">
+                <Music2 className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-white/50 mb-1">
+                  Watch us on
+                </p>
+                <p className="font-serif text-2xl">TikTok</p>
               </div>
             </div>
             <ArrowRight className="w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />

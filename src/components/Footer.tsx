@@ -1,4 +1,4 @@
-import { Instagram, Mail, Phone, ArrowUp } from "lucide-react";
+import { Instagram, Mail, Music2, Phone, ArrowUp } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -40,14 +40,24 @@ const Footer = () => {
           </div>
           <div>
             <p className="text-xs uppercase tracking-[0.25em] text-white/40 mb-4">Social</p>
-            <a
-              href="https://instagram.com/opal_spa"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 hover:text-white/70 transition-colors"
-            >
-              <Instagram className="w-4 h-4" /> @opal_spa
-            </a>
+            <div className="flex flex-col gap-3">
+              <a
+                href="https://www.instagram.com/opal_spaltd?evlk=cWZsd3FwZGR4d3Zj"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 hover:text-white/70 transition-colors"
+              >
+                <Instagram className="w-4 h-4" /> @opal_spaltd
+              </a>
+              <a
+                href="https://vm.tiktok.com/ZS9mMkYQxBhBm-c9pLo/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 hover:text-white/70 transition-colors"
+              >
+                <Music2 className="w-4 h-4" /> TikTok
+              </a>
+            </div>
           </div>
         </div>
 
